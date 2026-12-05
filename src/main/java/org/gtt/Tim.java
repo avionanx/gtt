@@ -9,7 +9,6 @@ import org.lwjgl.BufferUtils;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.logging.Logger;
 import java.util.stream.IntStream;
 import static org.lwjgl.stb.STBImageWrite.stbi_write_bmp;
 
@@ -90,13 +89,11 @@ public class Tim {
     }
   }
 
-
   // TODO Fix overflow
   int getMaxVarianceChannel(final IntList indices) {
     long meanR = 0, meanG = 0, meanB = 0;
 
     int N = indices.size();
-    int component = 4;
 
     for (final Integer index : indices) {
       meanR += this.inPixels.get(index).x;
@@ -184,7 +181,6 @@ public class Tim {
 
   public void quantize() {
     final IntArrayList indices = new IntArrayList();
-
     indices.addAll(IntStream.range(0, this.inPixels.size()).boxed().toList());
 
     medianCutIndices(indices, this.bpp.val);

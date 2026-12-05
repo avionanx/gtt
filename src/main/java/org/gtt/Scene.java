@@ -5,6 +5,7 @@ import org.apache.logging.log4j.Logger;
 import org.joml.Vector2f;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
+import org.lwjgl.BufferUtils;
 import org.lwjgl.assimp.*;
 import org.lwjgl.system.MemoryStack;
 
@@ -43,9 +44,9 @@ public class Scene {
           throw new RuntimeException("Failed to load image: " + stbi_failure_reason());
         }
 
-        final Tim tim = new Tim(buffer, w.get(0), h.get(0), Bpp.BPP_4);
-
-        //stbi_image_free(buffer);
+        final Tim tim = new Tim(buffer, w.get(0), h.get(0), Bpp.BPP_24);
+        buffer.flip();
+        stbi_image_free(buffer);
       }
     }
 

@@ -7,7 +7,6 @@ import org.apache.logging.log4j.Logger;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.util.Arrays;
 
@@ -33,7 +32,7 @@ public class Main {
     final Path outputFile = workingDirectory.resolve(args[1]);
 
     final Scene scene = new Scene(inputFile);
-    final TMD tmd = new TMD(scene);
+    final Tmd tmd = new Tmd(scene);
     final FileData data = new ExpandableFileData(1);
     tmd.writeData(data);
 

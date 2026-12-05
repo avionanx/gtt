@@ -6,9 +6,16 @@ import org.joml.Vector2f;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 import org.lwjgl.assimp.*;
+import org.lwjgl.system.MemoryStack;
 
+
+import java.nio.ByteBuffer;
+import java.nio.IntBuffer;
 import java.nio.file.Path;
 import java.util.ArrayList;
+
+import static org.lwjgl.stb.STBImage.*;
+import static org.lwjgl.system.MemoryStack.stackPush;
 
 public class Scene {
   private static final Logger LOGGER = LogManager.getFormatterLogger(Scene.class);
@@ -16,10 +23,31 @@ public class Scene {
   public final ArrayList<Node> nodes = new ArrayList<>();
   public final ArrayList<Material> materials = new ArrayList<>();
   public final ArrayList<Mesh> meshes = new ArrayList<>();
+  public final ArrayList<ByteBuffer> textures = new ArrayList<>();
 
   public Scene(final Path filePath) {
     final AIScene scene = Assimp.aiImportFile(filePath.toString(), Assimp.aiProcess_Triangulate | Assimp.aiProcess_ImproveCacheLocality | Assimp.aiProcess_CalcTangentSpace | Assimp.aiProcess_SortByPType);
     LOGGER.info("Scene imported: %s", filePath.toString());
+
+    // Textures
+    for(int textureIndex = 0; textureIndex < scene.mNumTextures(); textureIndex++) {
+      final AITexture AItexture = AITexture.create(scene.mTextures().get(textureIndex));
+      final ByteBuffer imageBuffer = AItexture.pcDataCompressed();
+      try(final MemoryStack stack = stackPush()) {
+        final IntBuffer w = stack.mallocInt(1);
+        final IntBuffer h = stack.mallocInt(1);
+        final IntBuffer comp = stack.mallocInt(1);
+
+        final ByteBuffer buffer = stbi_load_from_memory(imageBuffer, w, h, comp, 3);
+        if(buffer == null) {
+          throw new RuntimeException("Failed to load image: " + stbi_failure_reason());
+        }
+
+        final Tim tim = new Tim(buffer, w.get(0), h.get(0), Bpp.BPP_4);
+
+        //stbi_image_free(buffer);
+      }
+    }
 
     // -- MATERIALS --
     if(scene.mNumMaterials() != 0) {
@@ -103,8 +131,10 @@ public class Scene {
 
   public class Material {
     public final String name;
+
     public Vector4f colour = new Vector4f();
     public boolean translucent;
+    public int textureIndex;
 
     public Material(final String name) {
       this.name = name;

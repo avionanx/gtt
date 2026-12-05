@@ -21,9 +21,12 @@ dependencies {
 
     implementation "org.lwjgl:lwjgl:$lwjglVersion"
     implementation "org.lwjgl:lwjgl-assimp:$lwjglVersion"
-
+    implementation "org.lwjgl:lwjgl-stb:$lwjglVersion"
     runtimeOnly "org.lwjgl:lwjgl:$lwjglVersion:natives-linux"
     runtimeOnly "org.lwjgl:lwjgl-assimp:$lwjglVersion:natives-linux"
+    runtimeOnly "org.lwjgl:lwjgl-stb:$lwjglVersion:natives-linux"
+
+    implementation 'it.unimi.dsi:fastutil:8.5.19'
     implementation 'org.joml:joml:1.10.9'
 }
 

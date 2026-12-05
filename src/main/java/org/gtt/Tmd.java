@@ -6,8 +6,8 @@ import org.joml.Vector3f;
 import org.joml.Vector3i;
 import java.util.ArrayList;
 
-public class TMD {
-  private static final Logger LOGGER = LogManager.getFormatterLogger(TMD.class);
+public class Tmd {
+  private static final Logger LOGGER = LogManager.getFormatterLogger(Tmd.class);
 
   private final int filePtr;
   private final int subfilePtr1;
@@ -22,7 +22,7 @@ public class TMD {
 
   private final ArrayList<TMDPrimitive> primitives = new ArrayList<>();
 
-  public TMD(final Scene scene) {
+  public Tmd(final Scene scene) {
     this.filePtr = 0xc;
     this.subfilePtr1 = 0x0;
     this.subfilePtr2 = 0x0;
